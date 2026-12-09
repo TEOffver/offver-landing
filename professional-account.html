@@ -124,9 +124,142 @@
         margin-left: -20px;
         margin-right: -20px;
         padding: 24px 20px;
-        border: 1px solid #ffe2cf;
-        border-radius: 22px;
-        background: #fff9f5;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+      }
+      .category-card-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+      }
+      .category-card {
+        min-height: 270px;
+        padding: 22px 18px 24px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        border: 1px solid rgba(0, 0, 0, 0.1);
+        border-radius: 26px;
+        background: #fff;
+        color: #111;
+        cursor: pointer;
+        text-align: center;
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.06);
+        transition:
+          border-color 160ms ease,
+          box-shadow 160ms ease,
+          transform 160ms ease;
+      }
+      .category-card:hover,
+      .category-card:focus-visible {
+        border-color: #ff6600;
+        outline: none;
+        transform: translateY(-2px);
+      }
+      .category-card.selected {
+        border: 2px solid #ff6600;
+        box-shadow:
+          0 0 0 3px rgba(255, 102, 0, 0.1),
+          0 14px 34px rgba(0, 0, 0, 0.07);
+      }
+      .category-card-icon {
+        margin-bottom: 4px;
+        font-size: 58px;
+        line-height: 1;
+      }
+      .category-card-title {
+        font-size: 28px;
+        font-weight: 800;
+        letter-spacing: -1px;
+      }
+      .category-card-copy {
+        max-width: 22ch;
+        color: #6e6e73;
+        font-size: 16px;
+        font-weight: 500;
+        line-height: 1.4;
+      }
+      @media (max-width: 520px) {
+        .category-card-grid {
+          gap: 10px;
+        }
+        .category-card {
+          min-height: 220px;
+          padding: 18px 12px;
+          border-radius: 20px;
+        }
+        .category-card-icon {
+          font-size: 44px;
+        }
+        .category-card-title {
+          font-size: 22px;
+        }
+        .category-card-copy {
+          font-size: 14px;
+        }
+      }
+      .verification-note {
+        margin: 0 0 16px;
+        color: #6e6e73;
+        font-size: 14px;
+        font-weight: 700;
+      }
+      .consent-subheading {
+        margin: 26px 0 0;
+        font-size: 18px;
+        font-weight: 800;
+      }
+      .choice-group {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+      .choice-group .choice {
+        min-height: 54px;
+        padding: 12px 22px;
+        border: 1px solid #dedede;
+        border-radius: 999px;
+        background: #fff;
+        color: #111;
+        cursor: pointer;
+        font: inherit;
+        font-weight: 700;
+        box-shadow: 0 8px 22px rgba(0, 0, 0, 0.07);
+        transition:
+          border-color 150ms ease,
+          background 150ms ease,
+          color 150ms ease;
+      }
+      .choice-group .choice:hover,
+      .choice-group .choice:focus-visible {
+        border-color: #ff6600;
+        outline: none;
+      }
+      .choice-group .choice.selected {
+        border-color: #ff6600;
+        background: #ff6600;
+        color: #fff;
+      }
+      .conditional-panel {
+        padding-top: 10px;
+        scroll-margin-top: 96px;
+        animation: panel-in 180ms ease-out;
+      }
+      @keyframes panel-in {
+        from {
+          opacity: 0;
+          transform: translateY(-5px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      [hidden] {
+        display: none !important;
       }
       .form-section-label {
         margin: 0 0 20px;
@@ -141,7 +274,7 @@
         margin: 32px 0;
         background: #e8e8e8;
       }
-      #verificationForm .form-section-highlight .choice.selected {
+      #verificationForm .choice.selected {
         border-color: #ff6600;
         background: #ff6600;
         color: #fff;
@@ -266,21 +399,8 @@
 
     <main class="page">
       <div class="container narrow">
-        <div class="page-title">
-          <h1>Your professional account</h1>
-          <p>Complete verification and build your offver profile.</p>
-        </div>
-
-        <div class="status">
-          <div>
-            <strong id="statusTitle">Loading account…</strong>
-            <div id="statusCopy"></div>
-          </div>
-          <span class="pill" id="statusPill">LOADING</span>
-        </div>
-
         <form class="card hidden" id="verificationForm">
-          <h2>Professional verification</h2>
+          <h2>Begin professional verification</h2>
           <p class="helper">
             Tell us about your professional experience. Once submitted, your
             application will be reviewed by offver.
@@ -291,90 +411,108 @@
 
             <div class="field full">
               <label>Professional category</label>
-              <div class="button-grid" id="categoryButtons">
-                <button type="button" class="choice" data-category="mortgage">
-                  Mortgage
-                </button>
-                <button type="button" class="choice" data-category="contracts">
-                  Contracts
-                </button>
-                <button type="button" class="choice" data-category="insurance">
-                  Insurance
-                </button>
-                <button type="button" class="choice" data-category="inspectors">
-                  Inspectors
+              <div
+                class="category-card-grid"
+                id="categoryButtons"
+                role="group"
+                aria-label="Professional category"
+              >
+                <button
+                  type="button"
+                  class="category-card"
+                  data-category="mortgage"
+                  aria-pressed="false"
+                >
+                  <span class="category-card-icon" aria-hidden="true">🏦</span>
+                  <span class="category-card-title">Mortgage</span>
+                  <span class="category-card-copy"
+                    >Professionals, brokerages and banks</span
+                  >
                 </button>
                 <button
                   type="button"
-                  class="choice"
-                  data-category="home-services"
+                  class="category-card"
+                  data-category="contracts"
+                  aria-pressed="false"
                 >
-                  Home Services
-                </button>
-                <button type="button" class="choice" data-category="movers">
-                  Movers
-                </button>
-                <button type="button" class="choice" data-category="cleaners">
-                  Cleaners
+                  <span class="category-card-icon" aria-hidden="true">📄</span>
+                  <span class="category-card-title">Contracts</span>
+                  <span class="category-card-copy"
+                    >Lawyers, notaries and Realtors</span
+                  >
                 </button>
               </div>
             </div>
 
             <div
               id="typeArea"
-              class="field full hidden"
+              class="field full hidden conditional-panel"
               style="margin-top: 22px"
             >
-              <label>Professional type</label>
-              <div class="button-grid" id="typeButtons"></div>
+              <label id="typeLabel">Professional type</label>
+              <div
+                class="button-grid choice-group"
+                id="typeButtons"
+                role="group"
+                aria-labelledby="typeLabel"
+              ></div>
             </div>
           </section>
 
           <div class="form-divider"></div>
 
-          <section class="form-section">
-            <div class="form-section-label">
+          <section
+            class="form-section hidden conditional-panel"
+            id="contactDetailsSection"
+            aria-labelledby="contactDetailsTitle"
+          >
+            <div class="form-section-label" id="contactDetailsTitle">
               02 — Contact and verification details
             </div>
+            <p class="verification-note">
+              We use these details to check your professional status.
+            </p>
 
             <div class="field-grid">
               <div class="field">
                 <label for="firstName">First name</label>
-                <input
-                  id="firstName"
-                  type="text"
-                  autocomplete="given-name"
-                  required
-                />
+                <input id="firstName" type="text" autocomplete="given-name" />
               </div>
               <div class="field">
                 <label for="lastName">Last name</label>
+                <input id="lastName" type="text" autocomplete="family-name" />
+              </div>
+              <div class="field full hidden" id="companyRoleArea">
+                <label for="companyRole">Role in company</label>
                 <input
-                  id="lastName"
+                  id="companyRole"
                   type="text"
-                  autocomplete="family-name"
-                  required
+                  autocomplete="organization-title"
                 />
               </div>
               <div class="field full">
                 <label for="phone">Phone number</label>
-                <input id="phone" type="tel" autocomplete="tel" required />
+                <input
+                  id="phone"
+                  type="tel"
+                  autocomplete="tel"
+                  placeholder="(604) 555-0123"
+                />
               </div>
               <div class="field full">
-                <label for="businessName"
-                  >Business, company or brokerage name</label
+                <label for="professionalEmail">Professional email</label>
+                <input
+                  id="professionalEmail"
+                  type="email"
+                  autocomplete="work email"
+                />
+              </div>
+              <div class="field full">
+                <label for="businessName" id="businessNameLabel"
+                  >Practice, brokerage or company name</label
                 >
                 <input
                   id="businessName"
-                  type="text"
-                  autocomplete="organization"
-                  required
-                />
-              </div>
-              <div class="field full hidden" id="brokerageArea">
-                <label for="brokerageName">Brokerage name, if different</label>
-                <input
-                  id="brokerageName"
                   type="text"
                   autocomplete="organization"
                 />
@@ -383,16 +521,11 @@
                 <label for="licenceNumber"
                   >Licence or registration number</label
                 >
-                <input id="licenceNumber" type="text" />
+                <input id="licenceNumber" type="text" autocomplete="off" />
               </div>
             </div>
-          </section>
 
-          <div class="form-divider"></div>
-
-          <section class="form-section">
-            <div class="form-section-label">03 — Consent and submission</div>
-
+            <h3 class="consent-subheading">Consent and submission</h3>
             <label class="terms">
               <input id="professionalTerms" type="checkbox" required />
               <span
@@ -412,6 +545,14 @@
             ></div>
           </section>
         </form>
+
+        <div class="status">
+          <div>
+            <strong id="statusTitle">Loading account…</strong>
+            <div id="statusCopy"></div>
+          </div>
+          <span class="pill" id="statusPill">LOADING</span>
+        </div>
 
         <form class="card hidden" id="profileForm">
           <h2>Build your private profile</h2>
@@ -469,10 +610,6 @@
               <label for="bio">Biography</label>
               <textarea id="bio" required></textarea>
             </div>
-            <div class="field full">
-              <label for="googleUrl">Google Business Profile link</label>
-              <input id="googleUrl" type="url" />
-            </div>
             <div class="field">
               <label for="experience">Years of experience</label>
               <input
@@ -499,48 +636,6 @@
             <h3>Services and specialties</h3>
             <p class="helper">Select all that apply.</p>
             <div class="button-grid" id="specialtyButtons"></div>
-          </section>
-
-          <section class="profile-section hidden" id="mortgageFields">
-            <h3>Featured mortgage rate</h3>
-            <div class="field-grid">
-              <div class="field">
-                <label for="rateTermYears">Term</label>
-                <select id="rateTermYears">
-                  <option value="">Select term</option>
-                  <option value="1">1 year</option>
-                  <option value="2">2 years</option>
-                  <option value="3">3 years</option>
-                  <option value="4">4 years</option>
-                  <option value="5">5 years</option>
-                  <option value="6">6 years</option>
-                  <option value="7">7 years</option>
-                  <option value="8">8 years</option>
-                  <option value="9">9 years</option>
-                  <option value="10">10 years</option>
-                </select>
-              </div>
-              <div class="field">
-                <label for="rateType">Rate type</label>
-                <select id="rateType">
-                  <option value="">Select type</option>
-                  <option value="fixed">Fixed</option>
-                  <option value="variable">Variable</option>
-                </select>
-              </div>
-              <div class="field full field-suffix">
-                <label for="featuredRate">Rate</label>
-                <input
-                  id="featuredRate"
-                  type="number"
-                  min="0"
-                  max="100"
-                  step="0.01"
-                  value="0"
-                />
-                <span>%</span>
-              </div>
-            </div>
           </section>
 
           <section class="profile-section hidden" id="contractFields">
@@ -694,8 +789,11 @@
       const lastNameInput = byId("lastName");
       const phoneInput = byId("phone");
       const businessNameInput = byId("businessName");
-      const brokerageArea = byId("brokerageArea");
-      const brokerageNameInput = byId("brokerageName");
+      const businessNameLabel = byId("businessNameLabel");
+      const professionalEmailInput = byId("professionalEmail");
+      const companyRoleArea = byId("companyRoleArea");
+      const companyRoleInput = byId("companyRole");
+      const contactDetailsSection = byId("contactDetailsSection");
       const licenceArea = byId("licenceArea");
       const licenceNumberInput = byId("licenceNumber");
       const professionalTermsInput = byId("professionalTerms");
@@ -708,17 +806,12 @@
       const cropZoomInput = byId("cropZoom");
       const cropZoomValue = byId("cropZoomValue");
       const bioInput = byId("bio");
-      const googleUrlInput = byId("googleUrl");
       const experienceInput = byId("experience");
       const serviceAreaInput = byId("serviceArea");
       const specialtyButtons = byId("specialtyButtons");
-      const mortgageFields = byId("mortgageFields");
       const contractFields = byId("contractFields");
       const inspectorFields = byId("inspectorFields");
       const hourlyFields = byId("hourlyFields");
-      const rateTermYearsInput = byId("rateTermYears");
-      const rateTypeInput = byId("rateType");
-      const featuredRateInput = byId("featuredRate");
       const flatFeeInput = byId("flatFee");
       const housePriceInput = byId("housePrice");
       const condoPriceInput = byId("condoPrice");
@@ -754,8 +847,18 @@
       let cropPointerY = 0;
 
       const professionalTypes = {
-        mortgage: ["Individual Professional", "Brokerage", "Bank or Lender"],
-        contracts: ["Lawyer", "Notary", "Realtor"],
+        mortgage: [
+          {
+            label: "Individual Professional 🧑🏻‍💼",
+            value: "Individual Professional",
+          },
+          { label: "Brokerage / Bank 🏛️", value: "Bank or Lender" },
+        ],
+        contracts: [
+          { label: "Lawyer", value: "Lawyer" },
+          { label: "Notary", value: "Notary" },
+          { label: "Realtor", value: "Realtor" },
+        ],
         insurance: ["Individual Professional", "Brokerage", "Bank"],
         "home-services": ["Contractor", "Interior Designer", "Locksmith"],
       };
@@ -803,24 +906,16 @@
         ],
       };
 
-      const licensedTypes = new Set([
+      const licenceRequiredTypes = new Set([
         "mortgage:Individual Professional",
-        "mortgage:Brokerage",
-        "mortgage:Bank or Lender",
-        "contracts:Lawyer",
-        "contracts:Notary",
         "contracts:Realtor",
-        "insurance:Individual Professional",
-        "insurance:Brokerage",
-        "insurance:Bank",
-        "inspectors:inspectors",
       ]);
 
-      const brokerageTypes = new Set([
-        "mortgage:Individual Professional",
-        "contracts:Realtor",
-        "insurance:Individual Professional",
-      ]);
+      function scrollToExpandedSection(element) {
+        requestAnimationFrame(() => {
+          element.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      }
 
       function displayMessage(element, message) {
         element.textContent = message;
@@ -1010,14 +1105,35 @@
       }
 
       function updateConditionalVerificationFields() {
+        const selected = Boolean(category && professionalType);
         const key = `${category}:${professionalType}`;
-        const requiresLicence = licensedTypes.has(key);
-        const showsBrokerage = brokerageTypes.has(key);
+        const requiresLicence = licenceRequiredTypes.has(key);
+        const isOrganization =
+          category === "mortgage" && professionalType === "Bank or Lender";
+        contactDetailsSection.classList.toggle("hidden", !selected);
+        companyRoleArea.classList.toggle("hidden", !isOrganization);
+        companyRoleInput.required = isOrganization;
         licenceArea.classList.toggle("hidden", !requiresLicence);
         licenceNumberInput.required = requiresLicence;
-        brokerageArea.classList.toggle("hidden", !showsBrokerage);
+        firstNameInput.required = selected;
+        lastNameInput.required = selected;
+        phoneInput.required = selected;
+        professionalEmailInput.required = selected;
+        businessNameInput.required = selected;
+        if (
+          category === "contracts" &&
+          ["Lawyer", "Notary"].includes(professionalType)
+        ) {
+          businessNameLabel.textContent = "Practice name";
+        } else if (isOrganization) {
+          businessNameLabel.textContent = "Brokerage or bank name";
+        } else if (category === "mortgage") {
+          businessNameLabel.textContent = "Brokerage name";
+        } else {
+          businessNameLabel.textContent = "Practice or company name";
+        }
         if (!requiresLicence) licenceNumberInput.value = "";
-        if (!showsBrokerage) brokerageNameInput.value = "";
+        if (!isOrganization) companyRoleInput.value = "";
       }
 
       function renderSpecialties(saved = []) {
@@ -1054,12 +1170,10 @@
           profileCategory,
         );
 
-        mortgageFields.classList.toggle("hidden", !isMortgage);
         contractFields.classList.toggle("hidden", !isContract);
         inspectorFields.classList.toggle("hidden", !isInspector);
         hourlyFields.classList.toggle("hidden", !isHourly);
 
-        setRequired(mortgageFields, isMortgage);
         setRequired(contractFields, isContract);
         setRequired(inspectorFields, isInspector);
         setRequired(hourlyFields, isHourly);
@@ -1072,7 +1186,10 @@
           ],
           ["Business", application.business_name || ""],
           ["Profession", application.professional_type || ""],
-          ["Email", application.email || ""],
+          [
+            "Professional email",
+            application.professional_email || application.email || "",
+          ],
         ].forEach(([label, value]) => {
           const row = document.createElement("div");
           const labelElement = document.createElement("span");
@@ -1092,30 +1209,43 @@
             .querySelectorAll("[data-category]")
             .forEach((item) => item.classList.remove("selected"));
           button.classList.add("selected");
+          categoryButtons
+            .querySelectorAll("[data-category]")
+            .forEach((item) => {
+              item.classList.toggle("selected", item === button);
+              item.setAttribute(
+                "aria-pressed",
+                item === button ? "true" : "false",
+              );
+            });
           category = button.dataset.category;
           professionalType = "";
           typeButtons.innerHTML = "";
-          const availableTypes = professionalTypes[category];
-          if (availableTypes) {
+          const availableTypes = professionalTypes[category] || [];
+          if (availableTypes.length) {
             typeArea.classList.remove("hidden");
-            availableTypes.forEach((typeName) => {
+            availableTypes.forEach(({ label, value }) => {
               const typeButton = document.createElement("button");
               typeButton.type = "button";
               typeButton.className = "choice";
-              typeButton.textContent = typeName;
+              typeButton.textContent = label;
+              typeButton.setAttribute("aria-pressed", "false");
               typeButton.addEventListener("click", () => {
-                typeButtons
-                  .querySelectorAll("button")
-                  .forEach((item) => item.classList.remove("selected"));
+                typeButtons.querySelectorAll("button").forEach((item) => {
+                  item.classList.remove("selected");
+                  item.setAttribute("aria-pressed", "false");
+                });
                 typeButton.classList.add("selected");
-                professionalType = typeName;
+                typeButton.setAttribute("aria-pressed", "true");
+                professionalType = value;
                 updateConditionalVerificationFields();
+                scrollToExpandedSection(contactDetailsSection);
               });
               typeButtons.appendChild(typeButton);
             });
+            scrollToExpandedSection(typeArea);
           } else {
             typeArea.classList.add("hidden");
-            professionalType = category;
           }
           updateConditionalVerificationFields();
         });
@@ -1133,12 +1263,8 @@
           existingPhotoUrl = data.photo_url || null;
           loadCropImage(existingPhotoUrl, false);
           bioInput.value = data.bio || "";
-          googleUrlInput.value = data.google_business_url || "";
           experienceInput.value = data.years_experience ?? 0;
           serviceAreaInput.value = data.service_area || "";
-          rateTermYearsInput.value = data.rate_term_years ?? "";
-          rateTypeInput.value = data.rate_type || "";
-          featuredRateInput.value = data.featured_rate ?? 0;
           flatFeeInput.value = data.flat_fee ?? 0;
           housePriceInput.value = data.house_price ?? 0;
           condoPriceInput.value = data.condo_price ?? 0;
@@ -1333,7 +1459,7 @@
             ? "Verified professional"
             : "Application submitted";
           statusCopy.textContent = verified
-            ? "Your profile can be public and professional features are unlocked."
+            ? "Professional status checked by Offver. Your profile can be public and professional features are unlocked."
             : "Your profile remains private while offver reviews your application.";
           statusPill.textContent = (
             application.status || "pending"
@@ -1398,7 +1524,11 @@
               email: session.user.email?.toLowerCase() || "",
               phone_number: phoneInput.value.trim(),
               business_name: businessNameInput.value.trim(),
-              brokerage_name: brokerageNameInput.value.trim() || null,
+              brokerage_name: null,
+              professional_email: professionalEmailInput.value
+                .trim()
+                .toLowerCase(),
+              company_role: companyRoleInput.value.trim() || null,
               licence_number: licenceNumberInput.value.trim() || null,
               status: "pending",
               professional_terms_accepted_at: new Date().toISOString(),
@@ -1458,22 +1588,12 @@
             user_id: session.user.id,
             photo_url: photoUrl,
             bio: bioInput.value.trim() || null,
-            google_business_url: googleUrlInput.value.trim() || null,
             years_experience: valueOrNull(experienceInput),
             service_area: serviceAreaInput.value.trim() || null,
             specialties: Array.from(selectedSpecialties),
-            featured_rate:
-              application.professional_category === "mortgage"
-                ? valueOrNull(featuredRateInput)
-                : null,
-            rate_term_years:
-              application.professional_category === "mortgage"
-                ? valueOrNull(rateTermYearsInput)
-                : null,
-            rate_type:
-              application.professional_category === "mortgage"
-                ? rateTypeInput.value || null
-                : null,
+            featured_rate: null,
+            rate_term_years: null,
+            rate_type: null,
             flat_fee:
               application.professional_category === "contracts"
                 ? valueOrNull(flatFeeInput)
