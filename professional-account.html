@@ -646,9 +646,9 @@
                 <span>$</span
                 ><input
                   id="flatFee"
-                  type="number"
-                  min="0"
-                  step="0.01"
+                  type="text"
+                  inputmode="decimal"
+                  pattern="[0-9]+([.][0-9]{1,2})?"
                   value="0"
                 />
               </div>
@@ -731,12 +731,8 @@
 
           <div class="lock-grid">
             <div class="lock">
-              <strong>Verified badge</strong
+              <strong>Approved badge</strong
               ><span id="badgeState">Locked until approval</span>
-            </div>
-            <div class="lock">
-              <strong>Messaging and leads</strong
-              ><span id="leadsState">Locked until approval</span>
             </div>
           </div>
         </form>
@@ -820,7 +816,6 @@
       const profileButton = byId("profileButton");
       const profileMessage = byId("profileMessage");
       const badgeState = byId("badgeState");
-      const leadsState = byId("leadsState");
       const signOutButton = byId("signOutButton");
       const mortgageLeadsSection = byId("mortgageLeadsSection");
       const mortgageLeadCount = byId("mortgageLeadCount");
@@ -1456,21 +1451,18 @@
 
           const verified = application.status === "verified";
           statusTitle.textContent = verified
-            ? "Verified professional"
+            ? "Professional approved"
             : "Application submitted";
           statusCopy.textContent = verified
             ? "Professional status checked by Offver. Your profile can be public and professional features are unlocked."
             : "Your profile remains private while offver reviews your application.";
-          statusPill.textContent = (
-            application.status || "pending"
-          ).toUpperCase();
+          statusPill.textContent = verified
+            ? "APPROVED"
+            : (application.status || "pending").toUpperCase();
           statusPill.classList.toggle("verified", verified);
           badgeState.textContent = verified
             ? "Visible"
             : "Hidden until approval";
-          leadsState.textContent = verified
-            ? "Unlocked"
-            : "Locked until approval";
           configureProfileForCategory();
           profileForm.classList.remove("hidden");
           await loadProfile();
