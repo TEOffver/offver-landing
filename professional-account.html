@@ -1448,10 +1448,6 @@
           configureProfileForCategory();
           profileForm.classList.remove("hidden");
           await loadProfile();
-          if (verified && application.professional_category === "mortgage") {
-            mortgageLeadsSection.classList.remove("hidden");
-            await loadMortgageLeads();
-          }
         } catch (error) {
           console.error("Account loading error:", error);
           setAccountError(
