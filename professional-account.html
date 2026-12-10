@@ -282,74 +282,6 @@
       #verificationForm .field-grid {
         margin-top: 0;
       }
-      .leads-header {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 16px;
-      }
-      .lead-count {
-        padding: 7px 11px;
-        border-radius: 999px;
-        background: #fff0e6;
-        color: #c94f00;
-        font-size: 13px;
-        font-weight: 800;
-      }
-      .lead-list {
-        display: grid;
-        gap: 16px;
-        margin-top: 22px;
-      }
-      .lead-card {
-        padding: 20px;
-        border: 1px solid #e8e8e8;
-        border-radius: 20px;
-        background: #fff;
-      }
-      .lead-card.unread {
-        border-color: #ff6600;
-        box-shadow: 0 8px 24px rgba(255, 102, 0, 0.08);
-      }
-      .lead-card-header {
-        display: flex;
-        align-items: flex-start;
-        justify-content: space-between;
-        gap: 16px;
-      }
-      .lead-card h3 {
-        margin: 0;
-      }
-      .lead-date {
-        color: #6e6e73;
-        font-size: 13px;
-      }
-      .lead-grid {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 10px 24px;
-        margin-top: 18px;
-      }
-      .lead-row {
-        display: flex;
-        flex-direction: column;
-        gap: 2px;
-      }
-      .lead-row span {
-        color: #6e6e73;
-        font-size: 12px;
-        font-weight: 700;
-      }
-      .lead-row strong {
-        overflow-wrap: anywhere;
-      }
-      .lead-action {
-        margin-top: 18px;
-      }
-      .empty-leads {
-        margin: 0;
-        color: #6e6e73;
-      }
       .account-support {
         display: flex;
         align-items: center;
@@ -378,11 +310,6 @@
         }
         .image-crop-wrap {
           align-self: center;
-        }
-      }
-      @media (max-width: 640px) {
-        .lead-grid {
-          grid-template-columns: 1fr;
         }
       }
     </style>
@@ -438,7 +365,7 @@
                   <span class="category-card-icon" aria-hidden="true">📄</span>
                   <span class="category-card-title">Contracts</span>
                   <span class="category-card-copy"
-                    >Lawyers, notaries and Realtors</span
+                    >Lawyers and notaries</span
                   >
                 </button>
               </div>
@@ -799,10 +726,6 @@
       const profileMessage = byId("profileMessage");
       const badgeState = byId("badgeState");
       const signOutButton = byId("signOutButton");
-      const mortgageLeadsSection = byId("mortgageLeadsSection");
-      const mortgageLeadCount = byId("mortgageLeadCount");
-      const mortgageLeadList = byId("mortgageLeadList");
-      const mortgageLeadsMessage = byId("mortgageLeadsMessage");
 
       document.querySelectorAll('input[type="number"]').forEach((input) => {
         input.addEventListener("focus", () => input.select());
@@ -834,7 +757,6 @@
         contracts: [
           { label: "Lawyer", value: "Lawyer" },
           { label: "Notary", value: "Notary" },
-          { label: "Realtor", value: "Realtor" },
         ],
         insurance: ["Individual Professional", "Brokerage", "Bank"],
         "home-services": ["Contractor", "Interior Designer", "Locksmith"],
@@ -1254,151 +1176,6 @@
             error.message || "We could not load your professional profile.",
           );
         }
-      }
-
-      const leadLabels = {
-        primary_residence: "Primary residence",
-        investment: "Investment property",
-        condo: "Condo",
-        house: "House",
-        townhome: "Townhome",
-        duplex: "Duplex",
-        under_500k: "Under $500k",
-        "500k_750k": "$500k–$750k",
-        "750k_1m": "$750k–$1M",
-        "1m_1_5m": "$1M–$1.5M",
-        "1_5m_2m": "$1.5M–$2M",
-        "2m_3m": "$2M–$3M",
-        "3m_plus": "$3M+",
-        not_sure: "Not sure",
-        full_time: "Full-time",
-        part_time: "Part-time",
-        self_employed: "Self-employed",
-        contractor: "Contractor",
-        business_owner: "Business owner",
-        other: "Other",
-      };
-
-      function displayLeadValue(value) {
-        return leadLabels[value] || value || "Not provided";
-      }
-
-      function money(value) {
-        return value == null
-          ? "Not provided"
-          : `$${Number(value).toLocaleString("en-CA")}`;
-      }
-
-      function addLeadRow(container, label, value) {
-        const row = document.createElement("div");
-        row.className = "lead-row";
-        const labelElement = document.createElement("span");
-        labelElement.textContent = label;
-        const valueElement = document.createElement("strong");
-        valueElement.textContent = value;
-        row.append(labelElement, valueElement);
-        container.appendChild(row);
-      }
-
-      async function markLeadRead(leadId) {
-        const { error } = await supabaseClient.rpc(
-          "mark_mortgage_preapproval_read",
-          { request_id: leadId },
-        );
-        if (error) {
-          displayMessage(mortgageLeadsMessage, error.message);
-          return;
-        }
-        await loadMortgageLeads();
-      }
-
-      async function loadMortgageLeads() {
-        clearPageMessage(mortgageLeadsMessage);
-        const { data, error } = await supabaseClient
-          .from("mortgage_preapproval_requests")
-          .select("*")
-          .eq("professional_id", session.user.id)
-          .order("created_at", { ascending: false });
-
-        if (error) {
-          displayMessage(mortgageLeadsMessage, error.message);
-          return;
-        }
-
-        const leads = data || [];
-        const unreadCount = leads.filter(
-          (lead) => !lead.professional_read_at,
-        ).length;
-        mortgageLeadCount.textContent = `${unreadCount} new`;
-        mortgageLeadList.replaceChildren();
-
-        if (leads.length === 0) {
-          const empty = document.createElement("p");
-          empty.className = "empty-leads";
-          empty.textContent = "You do not have any pre-approval leads yet.";
-          mortgageLeadList.appendChild(empty);
-          return;
-        }
-
-        leads.forEach((lead) => {
-          const card = document.createElement("article");
-          card.className = `lead-card${lead.professional_read_at ? "" : " unread"}`;
-          const header = document.createElement("div");
-          header.className = "lead-card-header";
-          const title = document.createElement("h3");
-          title.textContent = `${lead.first_name} ${lead.last_name}`;
-          const date = document.createElement("span");
-          date.className = "lead-date";
-          date.textContent = new Date(lead.created_at).toLocaleString("en-CA");
-          header.append(title, date);
-
-          const grid = document.createElement("div");
-          grid.className = "lead-grid";
-          addLeadRow(grid, "Email", lead.email);
-          addLeadRow(grid, "Phone", lead.phone);
-          addLeadRow(grid, "Occupancy", displayLeadValue(lead.occupancy));
-          addLeadRow(
-            grid,
-            "Property type",
-            displayLeadValue(lead.property_type),
-          );
-          addLeadRow(
-            grid,
-            "Purchase price",
-            displayLeadValue(lead.purchase_price_range),
-          );
-          addLeadRow(grid, "Down payment", money(lead.down_payment));
-          addLeadRow(grid, "Employment", displayLeadValue(lead.employment));
-          addLeadRow(grid, "Annual income", money(lead.annual_income));
-          addLeadRow(
-            grid,
-            "Co-applicant",
-            lead.has_co_applicant ? "Yes" : "No",
-          );
-          if (lead.has_co_applicant) {
-            addLeadRow(
-              grid,
-              "Co-applicant employment",
-              displayLeadValue(lead.co_applicant_employment),
-            );
-            addLeadRow(
-              grid,
-              "Co-applicant income",
-              money(lead.co_applicant_income),
-            );
-          }
-
-          card.append(header, grid);
-          if (!lead.professional_read_at) {
-            const button = document.createElement("button");
-            button.className = "btn secondary lead-action";
-            button.type = "button";
-            button.textContent = "Mark as read";
-            button.addEventListener("click", () => markLeadRead(lead.id));
-            card.appendChild(button);
-          }
-          mortgageLeadList.appendChild(card);
-        });
       }
 
       async function loadAccount() {
