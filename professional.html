@@ -158,6 +158,9 @@
         justify-content: center;
         text-align: center;
         background: #ffffff;
+        color: inherit;
+        text-decoration: none;
+        cursor: pointer;
         box-shadow: 0 12px 34px rgba(26, 26, 26, 0.045);
         transition:
           transform 160ms ease,
@@ -167,6 +170,11 @@
       .professional-type-card:hover {
         transform: translateY(-4px);
         box-shadow: 0 18px 38px rgba(26, 26, 26, 0.08);
+      }
+
+      .professional-type-card:focus-visible {
+        outline: 3px solid #ff6600;
+        outline-offset: 4px;
       }
 
       .professional-type-emoji {
@@ -326,17 +334,25 @@
           <div class="professional-type-column">
             <div class="professional-types-eyebrow">Who can join</div>
             <div class="professional-type-cards">
-              <article class="professional-type-card">
+              <a
+                class="professional-type-card"
+                href="professional-signup.html"
+                aria-label="Join as a mortgage professional"
+              >
                 <div class="professional-type-emoji" aria-hidden="true">🏦</div>
                 <h3>Mortgage</h3>
                 <p>Professionals, brokerages, and banks</p>
-              </article>
+              </a>
 
-              <article class="professional-type-card">
+              <a
+                class="professional-type-card"
+                href="professional-signup.html"
+                aria-label="Join as a contracts professional"
+              >
                 <div class="professional-type-emoji" aria-hidden="true">📄</div>
                 <h3>Contracts</h3>
                 <p>Lawyers and notaries</p>
-              </article>
+              </a>
             </div>
           </div>
         </div>
