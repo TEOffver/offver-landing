@@ -142,13 +142,12 @@
 
       .professional-type-cards {
         display: grid;
-        grid-template-columns: repeat(12, minmax(0, 1fr));
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 16px;
         align-content: center;
       }
 
       .professional-type-card {
-        grid-column: span 3;
         min-height: 290px;
         padding: 30px 20px 26px;
         border: 1px solid #e4e4e1;
@@ -170,11 +169,6 @@
         box-shadow: 0 18px 38px rgba(26, 26, 26, 0.08);
       }
 
-      .professional-type-card:nth-child(n + 5) {
-        grid-column: span 4;
-        min-height: 240px;
-      }
-
       .professional-type-emoji {
         height: 92px;
         display: flex;
@@ -182,11 +176,6 @@
         justify-content: center;
         font-size: 68px;
         line-height: 1;
-      }
-
-      .professional-type-card:nth-child(n + 5) .professional-type-emoji {
-        height: 80px;
-        font-size: 60px;
       }
 
       .professional-type-card h3 {
@@ -218,14 +207,8 @@
           max-width: 680px;
         }
 
-        .professional-type-card,
-        .professional-type-card:nth-child(n + 5) {
-          grid-column: span 6;
+        .professional-type-card {
           min-height: 250px;
-        }
-
-        .professional-type-card:last-child {
-          grid-column: 4 / span 6;
         }
       }
 
@@ -247,7 +230,7 @@
         }
 
         .professional-types {
-          padding: 64px 0;
+          padding: 32px 0 40px;
         }
 
         .professional-types-intro {
@@ -264,24 +247,17 @@
         }
 
         .professional-type-cards {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
           gap: 12px;
         }
 
-        .professional-type-card,
-        .professional-type-card:nth-child(n + 5),
-        .professional-type-card:last-child {
-          grid-column: span 6;
+        .professional-type-card {
           min-height: 205px;
           padding: 22px 12px;
           border-radius: 20px;
         }
 
-        .professional-type-card:last-child {
-          grid-column: 4 / span 6;
-        }
-
-        .professional-type-emoji,
-        .professional-type-card:nth-child(n + 5) .professional-type-emoji {
+        .professional-type-emoji {
           height: 62px;
           font-size: 48px;
         }
@@ -298,10 +274,11 @@
       }
 
       @media (max-width: 390px) {
-        .professional-type-card,
-        .professional-type-card:nth-child(n + 5),
-        .professional-type-card:last-child {
-          grid-column: 1 / -1;
+        .professional-type-cards {
+          grid-template-columns: 1fr;
+        }
+
+        .professional-type-card {
           min-height: 190px;
         }
       }
@@ -314,9 +291,9 @@
           >off<b>ver</b></a
         >
         <nav class="nav">
-          <a aria-disabled="true">buyer</a><a aria-disabled="true">seller</a
-          ><a class="active" href="professional.html">professional</a
-          ><a aria-disabled="true">about</a>
+          <a aria-disabled="true">buyer</a><a aria-disabled="true">seller</a>
+          <a class="active" href="professional.html">professional</a>
+          <a aria-disabled="true">about</a>
         </nav>
         <div class="professional-header-actions">
           <a class="professional-login" href="professional-login.html"
@@ -326,6 +303,7 @@
         </div>
       </div>
     </header>
+
     <main>
       <section
         class="professional-types"
@@ -364,14 +342,15 @@
         </div>
       </section>
     </main>
+
     <footer class="footer">
       <div class="container footer-inner">
         <div>© offver technologies inc. 2026</div>
         <div class="footer-links">
-          <a href="acceptable-use.html">acceptable use</a
-          ><a href="privacy.html">privacy policy</a
-          ><a href="terms-of-service.html">terms and conditions</a
-          ><a href="delete-account.html">account deletion</a>
+          <a href="acceptable-use.html">acceptable use</a>
+          <a href="privacy.html">privacy policy</a>
+          <a href="terms-of-service.html">terms and conditions</a>
+          <a href="delete-account.html">account deletion</a>
         </div>
       </div>
     </footer>
